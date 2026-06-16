@@ -8,7 +8,22 @@ import Models.Symbol;
 import java.util.HashMap;
 
 public class ColWinningStrategy implements WinningStrategy{
-    private static HashMap<Integer, HashMap<Symbol, Integer>> cols = new HashMap<>();
+    private HashMap<Integer, HashMap<Symbol, Integer>> cols = new HashMap<>();
+
+    private static volatile ColWinningStrategy instance;
+
+    private ColWinningStrategy(){}
+
+    public static ColWinningStrategy getInstance() {
+        if (instance == null) {
+            synchronized (ColWinningStrategy.class) {
+                if (instance == null) {
+                    instance = new ColWinningStrategy();
+                }
+            }
+        }
+        return instance;
+    }
     @Override
     public boolean checkWinner(Board board, Move move) {
         Symbol symbol = move.getSymbol();

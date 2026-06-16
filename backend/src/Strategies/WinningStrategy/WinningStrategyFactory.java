@@ -6,9 +6,9 @@ public class WinningStrategyFactory {
     public static WinningStrategy getWinningStrategy(WinningStrategies winningStrategy) {
         switch (winningStrategy) {
             case ROW:
-                return new RowWinningStrategy();
+                return RowWinningStrategy.getInstance();
             case COL:
-                return new ColWinningStrategy();
+                return ColWinningStrategy.getInstance();
             default:
                 throw new IllegalArgumentException("Invalid winning strategy");
         }

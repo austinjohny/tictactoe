@@ -1,8 +1,7 @@
 import Controllers.GameController;
-import Models.HumanPlayer;
-import Models.Player;
-import Models.PlayerType;
-import Models.Symbol;
+import Models.*;
+import Services.GameServiceImpl;
+import Services.ValidateServiceImpl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +16,11 @@ public class Client {
 
         int boardSize = 3;
 
-        GameController controller = new GameController();
-        controller.initGame(players, boardSize);
+        List<WinningStrategies> winningStrategies = List.of(WinningStrategies.COL, WinningStrategies.ROW);
+
+        GameController controller = new GameController(new ValidateServiceImpl(), new GameServiceImpl());
+        controller.initGame(players, boardSize, winningStrategies);
+        controller.startGame();
 
         // todo : add more winning strategies and test the game with different winning strategies
         // todo : add bot player and test the game with bot player
