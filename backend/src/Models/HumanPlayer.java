@@ -9,7 +9,7 @@ public class HumanPlayer extends Player{
 
     @Override
     public Move makeMove(Board board) {
-        System.out.println("Player " + getName() + ", enter your move (row and column): ");
+        System.out.println("Player " + getName()+ ":" + getSymbol().getSymbol() + ", enter your move (row and column): ");
         Scanner sc = new Scanner(System.in);
         int x = sc.nextInt();
         int y = sc.nextInt();

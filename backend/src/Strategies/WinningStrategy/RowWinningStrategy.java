@@ -10,7 +10,20 @@ import java.util.HashMap;
 import java.util.List;
 
 public class RowWinningStrategy implements WinningStrategy{
-    private static HashMap<Integer, HashMap<Symbol, Integer>> rows = new HashMap<>();
+    private HashMap<Integer, HashMap<Symbol, Integer>> rows = new HashMap<>();
+    private static volatile RowWinningStrategy instance = null;
+    private RowWinningStrategy(){}
+
+    public static RowWinningStrategy getInstance(){
+        if(instance == null){
+            synchronized (RowWinningStrategy.class){
+                if(instance == null){
+                    instance = new RowWinningStrategy();
+                }
+            }
+        }
+        return instance;
+    }
     @Override
     public boolean checkWinner(Board board, Move move) {
         Symbol symbol = move.getSymbol();

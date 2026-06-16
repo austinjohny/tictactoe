@@ -1,17 +1,16 @@
 package Models;
 
 import Strategies.WinningStrategy.WinningStrategy;
-import Strategies.WinningStrategy.WinningStrategyFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
-    private Board board;
-    private List<Player> players;
+    private final Board board;
+    private final List<Player> players;
     private State gameState;
-    private List<Move> movesHistory;
-    private List<WinningStrategies> winningStrategies;
+    private final List<Move> movesHistory;
+    private final List<WinningStrategies> winningStrategies;
     private WinningStrategy winningStrategy;
     private int currentPlayerIndex;
 
@@ -59,35 +58,6 @@ public class Game {
 
     public int getCurrentPlayerIndex() {
         return currentPlayerIndex;
-    }
-
-    public void startGame() {
-        while(gameState == State.IN_PROGRESS) {
-            Player currentPlayer = players.get(currentPlayerIndex);
-            Move move = currentPlayer.makeMove(board);
-            this.addMove(move);
-
-            // display the board after each move
-            board.showBoard();
-
-            for(WinningStrategies strategy : winningStrategies) {
-                winningStrategy = WinningStrategyFactory.getWinningStrategy(strategy);
-                if(winningStrategy.checkWinner(board, move)) {
-                    gameState = State.SUCCESS;
-                    System.out.println("Player " + currentPlayer.getName() + " wins!");
-                    return;
-                }
-            }
-
-            if(movesHistory.size() == board.getSize() * board.getSize()) {
-                gameState = State.DRAW;
-                System.out.println("Game is a draw!");
-                return;
-            }
-
-            currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
-        }
-
     }
 
     public static GameBuilder getBuilder() {
